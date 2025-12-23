@@ -1,0 +1,15 @@
+build/
+devel/
+logs/
+.catkin_workspace
+.vscode/
+.idea/
+*.pyc
+*.swp
+*~
+.DS_Store
+*.o
+*.so
+bin/
+lib/
+

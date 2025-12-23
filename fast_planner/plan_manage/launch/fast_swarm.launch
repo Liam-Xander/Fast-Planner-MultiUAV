@@ -1,0 +1,296 @@
+  <launch>
+    <!-- size of map, change the size in x, y, z according to your application -->
+    <arg name="map_size_x" value="40.0"/>
+    <arg name="map_size_y" value="20.0"/>
+    <arg name="map_size_z" value=" 5.0"/>
+    <arg name="init_x" value="-19.0"/>
+    <arg name="init_y" value="-0.0"/>
+    <!-- <arg name="init_z" value="1.0"/>  -->
+    <arg name="c_num" value="10"/>
+    <arg name="p_num" value="150"/>
+
+
+    <!-- topic of your odometry such as VIO or LIO -->
+    <arg name="odom_topic" value="state_ukf/odom" />
+
+    <!-- Launch trigger_publisher_node -->
+    <node pkg="traj_trigger_publisher" type="trigger_publisher_node" name="trigger_publisher" output="screen">
+        <remap from="/traj_start_trigger" to="traj_start_trigger"/>
+    </node>
+
+    <node pkg ="map_generator" name ="fixed_forest" type ="random_forest" output = "screen">    
+    <!-- <node pkg ="map_generator" name ="drone_$(arg drone_id)_fixed_forest" type ="random_forest" output = "screen">     -->
+        <!-- <remap from="~odometry"   to="drone_$(arg drone_id)_$(arg odom_topic)"/>     -->
+
+        <!-- <remap from="~odometry"   to="drone_$(arg drone_id)_state_ukf/odom"/>     -->
+        <remap from="~odometry"   to="state_ukf/odom"/>    
+        <!-- <remap from="/map_generator/local_cloud" to="drone_$(arg drone_id)_pcl_render_node/local_map"/>
+        <remap from="/map_generator/global_cloud" to="drone_$(arg drone_id)_map_generator/global_cloud"/> -->
+        <!-- <remap from="/map_generator/local_cloud" to="pcl_render_node/local_map"/> -->
+        <remap from="/map_generator/local_cloud" to="pcl_render_node/local_map"/>
+        <remap from="/map_generator/global_cloud" to="map_generator/global_cloud"/>
+        <!-- <remap from="/map_generator/global_cloud" to="drone_$(arg drone_id)_map_generator/global_cloud"/> -->
+        <param name="init_state_x"   value="$(arg init_x)"/>
+        <param name="init_state_y"   value="$(arg init_y)"/>
+        <param name="map/x_size"     value="$(arg map_size_x)" />
+        <param name="map/y_size"     value="$(arg map_size_y)" />
+        <param name="map/z_size"     value="$(arg map_size_z)" />
+        <param name="map/resolution" value="0.1"/>        
+
+        <param name="ObstacleShape/seed" value="-1"/>
+        <param name="map/obs_num"    value="$(arg p_num)"/>
+        <param name="ObstacleShape/lower_rad" value="0.5"/>
+        <param name="ObstacleShape/upper_rad" value="0.7"/>
+        <param name="ObstacleShape/lower_hei" value="0.0"/>
+        <param name="ObstacleShape/upper_hei" value="3.0"/>        
+
+        <param name="map/circle_num" value="$(arg c_num)"/>        
+        <param name="ObstacleShape/radius_l" value="0.7"/>        
+        <param name="ObstacleShape/radius_h" value="0.5"/>        
+        <param name="ObstacleShape/z_l" value="0.7"/>        
+        <param name="ObstacleShape/z_h" value="0.8"/>        
+        <param name="ObstacleShape/theta" value="0.5"/>        
+
+        <param name="sensing/radius" value="5.0"/>        
+        <param name="sensing/rate"   value="10.0"/>        
+    </node>
+
+
+    <!-- <node pkg ="map_generator" name ="fixed_forest" type ="random_forest" output = "screen">    
+        <remap from="~odometry"   to="$(arg odom_topic)"/>      
+        <param name="init_state_x"   value="$(arg init_x)"/>
+        <param name="init_state_y"   value="$(arg init_y)"/>
+        <param name="map/x_size"     value="$(arg map_size_x)" />
+        <param name="map/y_size"     value="$(arg map_size_y)" />
+        <param name="map/z_size"     value="$(arg map_size_z)" />
+        <param name="map/resolution" value="0.1"/>        
+
+        <param name="ObstacleShape/seed" value="-1"/>
+        <param name="map/obs_num"    value="$(arg p_num)"/>
+        <param name="ObstacleShape/lower_rad" value="0.5"/>
+        <param name="ObstacleShape/upper_rad" value="0.7"/>
+        <param name="ObstacleShape/lower_hei" value="0.0"/>
+        <param name="ObstacleShape/upper_hei" value="3.0"/>        
+
+        <param name="map/circle_num" value="$(arg c_num)"/>        
+        <param name="ObstacleShape/radius_l" value="0.7"/>        
+        <param name="ObstacleShape/radius_h" value="0.5"/>        
+        <param name="ObstacleShape/z_l" value="0.7"/>        
+        <param name="ObstacleShape/z_h" value="0.8"/>        
+        <param name="ObstacleShape/theta" value="0.5"/>        
+
+        <param name="sensing/radius" value="5.0"/>        
+        <param name="sensing/rate"   value="10.0"/>        
+    </node> -->
+
+<!-- 
+    <node pkg ="map_generator" name ="random_forest" type ="random_forest" output = "screen">    
+        <param name="map/x_size"     value="36" />
+        <param name="map/y_size"     value="20" />
+        <param name="map/z_size"     value="3" />
+        <param name="map/resolution" value="0.1"/>        
+
+        <param name="ObstacleShape/seed" value="-1"/>
+        
+        <param name="map/obs_num"    value="200"/>
+        <param name="ObstacleShape/lower_rad" value="0.5"/>
+        <param name="ObstacleShape/upper_rad" value="0.7"/>
+        <param name="ObstacleShape/lower_hei" value="0.0"/>
+        <param name="ObstacleShape/upper_hei" value="3.0"/>        
+
+        <param name="map/circle_num" value="200"/>        
+        <param name="ObstacleShape/radius_l" value="0.7"/>        
+        <param name="ObstacleShape/radius_h" value="0.5"/>        
+        <param name="ObstacleShape/z_l" value="0.7"/>        
+        <param name="ObstacleShape/z_h" value="0.8"/>        
+        <param name="ObstacleShape/theta" value="0.5"/>        
+
+        <param name="sensing/radius" value="5.0"/>        
+        <param name="sensing/rate"   value="1.0"/>  
+        
+        <param name="min_distance" value="1.2"/>         
+    </node> -->
+
+    <include file="$(find plan_manage)/launch/kino_replan.launch">
+        <arg name="drone_id" value="0"/>
+        <arg name="color_value1" value="0"/>
+        <arg name="color_value2" value="1"/>
+        <arg name="color_value3" value="1"/>
+        <arg name="color_value4" value="1"/>
+
+        <arg name="init_x_" value="-20.0"/>
+        <arg name="init_y_" value="-9.0"/>
+         <arg name="init_z_" value="0.1"/>
+
+        <arg name="target_x" value="20.0"/>
+        <arg name="target_y" value="9.0"/>
+        <arg name="target_z" value="1"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic)"/>
+    </include>
+
+    <include file="$(find plan_manage)/launch/kino_replan.launch">
+        <arg name="drone_id" value="1"/>
+        <arg name="color_value1" value="1"/>
+        <arg name="color_value2" value="0"/>
+        <arg name="color_value3" value="0"/>
+        <arg name="color_value4" value="1"/>
+
+        <arg name="init_x_" value="-20.0"/>
+        <arg name="init_y_" value="-7.0"/>
+         <arg name="init_z_" value="0.1"/>
+
+        <arg name="target_x" value="20.0"/>
+        <arg name="target_y" value="7.0"/>
+        <arg name="target_z" value="1"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic)"/>
+    </include>
+
+    <include file="$(find plan_manage)/launch/kino_replan.launch">
+        <arg name="drone_id" value="2"/>
+        <arg name="color_value1" value="0"/>
+        <arg name="color_value2" value="0"/>
+        <arg name="color_value3" value="1"/>
+        <arg name="color_value4" value="1"/>
+
+        <arg name="init_x_" value="-20.0"/>
+        <arg name="init_y_" value="-5.0"/>
+         <arg name="init_z_" value="0.1"/>
+
+        <arg name="target_x" value="20.0"/>
+        <arg name="target_y" value="5.0"/>
+        <arg name="target_z" value="1"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic)"/>
+    </include>
+
+    <!-- <include file="$(find plan_manage)/launch/kino_replan.launch">
+        <arg name="drone_id" value="3"/>
+
+        <arg name="init_x_" value="-20.0"/>
+        <arg name="init_y_" value="-3.0"/>
+         <arg name="init_z_" value="0.1"/>
+
+        <arg name="target_x" value="20.0"/>
+        <arg name="target_y" value="3.0"/>
+        <arg name="target_z" value="1"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic)"/>
+    </include> -->
+
+    <!-- <include file="$(find plan_manage)/launch/kino_replan.launch">
+        <arg name="drone_id" value="4"/>
+
+        <arg name="init_x_" value="-20.0"/>
+        <arg name="init_y_" value="-1.0"/>
+         <arg name="init_z_" value="0.1"/>
+
+        <arg name="target_x" value="20.0"/>
+        <arg name="target_y" value="1.0"/>
+        <arg name="target_z" value="1"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic)"/>
+    </include> -->
+
+    <!-- <include file="$(find plan_manage)/launch/kino_replan.launch">
+        <arg name="drone_id" value="5"/>
+
+        <arg name="init_x_" value="-20.0"/>
+        <arg name="init_y_" value="1.0"/>
+         <arg name="init_z_" value="0.1"/>
+
+        <arg name="target_x" value="20.0"/>
+        <arg name="target_y" value="-1.0"/>
+        <arg name="target_z" value="1"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic)"/>
+    </include> -->
+
+    <!-- <include file="$(find plan_manage)/launch/kino_replan.launch">
+        <arg name="drone_id" value="6"/>
+
+        <arg name="init_x_" value="-20.0"/>
+        <arg name="init_y_" value="3.0"/>
+         <arg name="init_z_" value="0.1"/>
+
+        <arg name="target_x" value="20.0"/>
+        <arg name="target_y" value="-3.0"/>
+        <arg name="target_z" value="1"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic)"/>
+    </include> -->
+
+    <!-- <include file="$(find plan_manage)/launch/kino_replan.launch">
+        <arg name="drone_id" value="7"/>
+
+        <arg name="init_x_" value="-20.0"/>
+        <arg name="init_y_" value="5.0"/>
+        <arg name="init_z_" value="0.1"/>
+
+        <arg name="target_x" value="20.0"/>
+        <arg name="target_y" value="-5.0"/>
+        <arg name="target_z" value="1"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic)"/>
+    </include> -->
+
+    <!-- <include file="$(find plan_manage)/launch/kino_replan.launch">
+        <arg name="drone_id" value="8"/>
+
+        <arg name="init_x_" value="-20.0"/>
+        <arg name="init_y_" value="7.0"/>
+         <arg name="init_z_" value="0.1"/>
+
+        <arg name="target_x" value="20.0"/>
+        <arg name="target_y" value="-7.0"/>
+        <arg name="target_z" value="1"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic)"/>
+    </include> -->
+
+    <!-- <include file="$(find plan_manage)/launch/kino_replan.launch">
+        <arg name="drone_id" value="9"/>
+
+        <arg name="init_x_" value="-20.0"/>
+        <arg name="init_y_" value="9.0"/>
+         <arg name="init_z_" value="0.1"/>
+
+        <arg name="target_x" value="20.0"/>
+        <arg name="target_y" value="-9.0"/>
+        <arg name="target_z" value="1"/>
+
+        <arg name="map_size_x" value="$(arg map_size_x)"/>
+        <arg name="map_size_y" value="$(arg map_size_y)"/>
+        <arg name="map_size_z" value="$(arg map_size_z)"/>
+        <arg name="odom_topic" value="$(arg odom_topic)"/>
+    </include> -->
+    
+  </launch>

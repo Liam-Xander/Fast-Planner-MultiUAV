@@ -1,0 +1,7 @@
+<launch>
+    <!-- Launch RViz -->
+    <node name="rvizvisualisation" pkg="rviz" type="rviz" output="log" args="-d $(find plan_manage)/config/traj.rviz">
+        <!-- Topic remapping -->
+        <!-- <remap from="/map_generator/global_cloud" to="/drone_0_map_generator/global_cloud"/> -->
+    </node>
+</launch>
